@@ -5,6 +5,7 @@ model Model
 
 ref table WinbackList
 ref table BacktestByAbsence
+ref table FirstFlag
 
 ref expression ServerName
 ref expression DatabaseName

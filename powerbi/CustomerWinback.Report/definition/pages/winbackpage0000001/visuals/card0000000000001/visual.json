@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "card0000000000001",
   "position": {
-    "x": 332,
-    "y": 100,
-    "z": 3,
-    "height": 100,
-    "width": 300,
-    "tabOrder": 3
+    "x": 333,
+    "y": 86,
+    "z": 4,
+    "height": 112,
+    "width": 301,
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "card",
@@ -24,11 +24,11 @@
                       "Entity": "WinbackList"
                     }
                   },
-                  "Property": "Customers To Call"
+                  "Property": "Revenue At Risk This Week"
                 }
               },
-              "queryRef": "WinbackList.Customers To Call",
-              "nativeQueryRef": "Customers To Call"
+              "queryRef": "WinbackList.Revenue At Risk This Week",
+              "nativeQueryRef": "Revenue At Risk This Week"
             }
           ]
         }
@@ -42,6 +42,37 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#12233F'"
+                    }
+                  }
                 }
               }
             }
@@ -63,7 +94,39 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customers to call'"
+                  "Value": "'Revenue at risk (their last 12 months)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "Revenue Note"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }

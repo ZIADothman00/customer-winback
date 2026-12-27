@@ -2,7 +2,7 @@ table WinbackList
 	lineageTag: 7c3e0b76-ffaa-5e71-8fb1-7b0afc11491c
 
 	measure 'Selected Week' = CALCULATE(MAX(WinbackList[list_date]), ALLSELECTED(WinbackList))
-		formatString: yyyy-mm-dd
+		formatString: dd mmm yyyy
 		lineageTag: 06067edc-1932-5f10-a914-72346ebe781f
 
 	measure 'Customers To Call' = VAR w = [Selected Week] RETURN CALCULATE(COUNTROWS(WinbackList), KEEPFILTERS(WinbackList[list_date] = w)) + 0
@@ -13,9 +13,33 @@ table WinbackList
 		formatString: "£"#,0
 		lineageTag: 699b862c-32f6-5609-9978-85b7aba23dec
 
+	measure 'Call Now' = VAR w = [Selected Week] RETURN CALCULATE(COUNTROWS(WinbackList), KEEPFILTERS(WinbackList[list_date] = w), KEEPFILTERS(WinbackList[days_since] < 60)) + 0
+		formatString: 0
+		lineageTag: c212fd9a-de89-5896-a0b0-115abc305312
+
 	measure 'Away 60 Days Or More' = VAR w = [Selected Week] RETURN CALCULATE(COUNTROWS(WinbackList), KEEPFILTERS(WinbackList[list_date] = w), KEEPFILTERS(WinbackList[days_since] >= 60)) + 0
 		formatString: 0
 		lineageTag: 6a9944da-f4b6-56f2-89de-51d17215cd1d
+
+	measure 'Customers Week Before' = VAR p = [Selected Week] - 7 RETURN CALCULATE(COUNTROWS(WinbackList), REMOVEFILTERS(WinbackList), WinbackList[list_date] = p) + 0
+		formatString: 0
+		lineageTag: b794a7c7-a3be-5f95-aee7-f226d1213406
+
+	measure 'Revenue Week Before' = VAR p = [Selected Week] - 7 RETURN CALCULATE(SUM(WinbackList[revenue_at_risk]), REMOVEFILTERS(WinbackList), WinbackList[list_date] = p) + 0
+		formatString: "£"#,0
+		lineageTag: adff7631-5af9-5162-9e8c-5742180e59e1
+
+	measure 'Customers Note' = "Week before: " & [Customers Week Before]
+		lineageTag: 0098303b-9848-5a32-983a-dab94d04ebc6
+
+	measure 'Revenue Note' = "Week before: £" & FORMAT([Revenue Week Before], "#,0")
+		lineageTag: 3df2d15e-e346-54db-aae8-c7bf6590147e
+
+	measure 'List Title' = "Call list for the week of " & FORMAT([Selected Week], "d mmmm yyyy")
+		lineageTag: dcbc4cf5-100c-5e9d-82f4-10ad7e863e64
+
+	measure 'Priority Color' = SWITCH(SELECTEDVALUE(WinbackList[priority]), "Call now", "#006c10", "Urgent", "#a14a00", "#b3261e")
+		lineageTag: f7021a94-29f3-5be9-aacc-eaa94aa6b4f7
 
 	measure 'Revenue At Risk' = SUM(WinbackList[revenue_at_risk])
 		formatString: "£"#,0
@@ -23,7 +47,7 @@ table WinbackList
 
 	column list_date
 		dataType: dateTime
-		formatString: yyyy-mm-dd
+		formatString: dd mmm yyyy
 		lineageTag: dd290f84-d6ac-58cc-97d9-d8500937fcf9
 		summarizeBy: none
 		sourceColumn: list_date
@@ -43,7 +67,7 @@ table WinbackList
 
 	column last_order
 		dataType: dateTime
-		formatString: yyyy-mm-dd
+		formatString: dd mmm yyyy
 		lineageTag: 7257a893-9d76-5fdf-90a8-7872c13e1016
 		summarizeBy: none
 		sourceColumn: last_order

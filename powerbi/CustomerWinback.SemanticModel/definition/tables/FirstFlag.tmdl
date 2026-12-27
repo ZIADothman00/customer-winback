@@ -1,0 +1,47 @@
+table FirstFlag
+	lineageTag: 9a22a514-36c2-5b5a-b100-3198af00ee02
+
+	measure 'Lost Rate' = DIVIDE(MAX(FirstFlag[lost_percent]), 100)
+		formatString: 0%
+		lineageTag: f9f81ce4-09ae-507e-8f20-ce6124d0b367
+
+	column customer_group
+		dataType: string
+		lineageTag: fff1142d-964c-5e13-b85e-984d27e1b87b
+		summarizeBy: none
+		sourceColumn: customer_group
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 0da41a26-071d-54d0-8985-d173474911cb
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column cases
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f24c693-4cce-5fe1-8ff4-283df5e5b879
+		summarizeBy: none
+		sourceColumn: cases
+
+	column lost_percent
+		dataType: double
+		formatString: 0
+		lineageTag: 85ef3ae9-632f-544d-a978-43999750b5f6
+		summarizeBy: none
+		sourceColumn: lost_percent
+
+	partition FirstFlag = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database(ServerName, DatabaseName),
+				Data = Source{[Schema = "mart", Item = "backtest_first_flag"]}[Data],
+				Selected = Table.SelectColumns(Data, {"customer_group", "sort_order", "cases", "lost_percent"}),
+				Typed = Table.TransformColumnTypes(Selected, {{"customer_group", type text}, {"sort_order", Int64.Type}, {"cases", Int64.Type}, {"lost_percent", type number}})
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "title00000000000001",
+  "name": "notes00000000000002",
   "position": {
-    "x": 20,
-    "y": 10,
-    "z": 0,
-    "height": 50,
-    "width": 900,
-    "tabOrder": 0
+    "x": 16,
+    "y": 686,
+    "z": 6,
+    "height": 28,
+    "width": 1248,
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "textbox",
@@ -20,10 +20,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which customers should sales call first this week?",
+                    "value": "Historical data replayed week by week: Online Retail II, UCI, 2009-2011. The list covers the 100 largest customers of the last 12 months.",
                     "textStyle": {
-                      "fontSize": "20pt",
-                      "fontWeight": "bold"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "color": "#666666"
                     }
                   }
                 ]

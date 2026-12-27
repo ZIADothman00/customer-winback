@@ -45,6 +45,11 @@ weekly CSV files -> raw -> staging -> core (star schema) -> mart (weekly list) -
 - **No data leakage:** each list uses only orders placed before its date. A test covers this.
 - **Safe rebuild:** all tables after `raw` are rebuilt in one transaction, then checked. If a check fails, the old tables stay.
 
+## Dashboard
+
+- **Weekly call list:** who to call this week, the revenue at risk, and how urgent each customer is.
+- **Does the list work?** The test results, the rules for the list, and what the study does not prove.
+
 ## Limits
 
 - The data is historical (Online Retail II, UCI, 2009 to 2011). It is replayed week by week.

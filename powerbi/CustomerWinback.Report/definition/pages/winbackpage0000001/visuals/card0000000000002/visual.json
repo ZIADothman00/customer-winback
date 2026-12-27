@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "card0000000000002",
   "position": {
-    "x": 644,
-    "y": 100,
-    "z": 4,
-    "height": 100,
-    "width": 300,
-    "tabOrder": 4
+    "x": 646,
+    "y": 86,
+    "z": 5,
+    "height": 112,
+    "width": 301,
+    "tabOrder": 5
   },
   "visual": {
     "visualType": "card",
@@ -24,11 +24,11 @@
                       "Entity": "WinbackList"
                     }
                   },
-                  "Property": "Revenue At Risk This Week"
+                  "Property": "Call Now"
                 }
               },
-              "queryRef": "WinbackList.Revenue At Risk This Week",
-              "nativeQueryRef": "Revenue At Risk This Week"
+              "queryRef": "WinbackList.Call Now",
+              "nativeQueryRef": "Call Now"
             }
           ]
         }
@@ -42,6 +42,37 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#12233F'"
+                    }
+                  }
                 }
               }
             }
@@ -63,7 +94,34 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue at risk (last 12 months)'"
+                  "Value": "'Call now: away 30-59 days'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'In the test, 85% of these ordered again'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }

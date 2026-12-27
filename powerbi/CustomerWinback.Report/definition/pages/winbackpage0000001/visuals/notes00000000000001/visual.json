@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "notes00000000000001",
   "position": {
-    "x": 20,
-    "y": 665,
-    "z": 9,
-    "height": 45,
-    "width": 1240,
-    "tabOrder": 9
+    "x": 16,
+    "y": 686,
+    "z": 10,
+    "height": 28,
+    "width": 1248,
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "textbox",
@@ -20,9 +20,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Historical data replayed week by week (Online Retail II, UCI, 2009-2011). The list covers the 100 largest customers. The percentages count repeat weeks of the same customers; they show risk, not proof that calling works.",
+                    "value": "Historical data replayed week by week: Online Retail II, UCI, 2009-2011. The list covers the 100 largest customers of the last 12 months.",
                     "textStyle": {
-                      "fontSize": "9pt"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "color": "#666666"
                     }
                   }
                 ]

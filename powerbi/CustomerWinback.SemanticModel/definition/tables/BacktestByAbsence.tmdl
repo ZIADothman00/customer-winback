@@ -1,9 +1,9 @@
 table BacktestByAbsence
 	lineageTag: 24f50de9-4d1a-526f-b6b3-c3a2d71251c7
 
-	measure 'Did Not Come Back %' = MAX(BacktestByAbsence[lost_percent])
-		formatString: 0
-		lineageTag: ece6a7fe-e041-5960-9ba8-3d7971ba4410
+	measure 'Did Not Order Again' = DIVIDE(MAX(BacktestByAbsence[lost_percent]), 100)
+		formatString: 0%
+		lineageTag: 4b547565-ebfa-518f-be14-921510c4a4b9
 
 	column absent_for
 		dataType: string

@@ -1,2 +1,2 @@
 -- The list of every Monday, kept as history. This is the table the dashboard reads.
-CREATE TABLE mart.winback_list AS SELECT w::DATE AS list_date, l.*, CASE WHEN l.days_since < 60 THEN '1. Call now (30-59 days)' WHEN l.days_since < 120 THEN '2. Urgent (60-119 days)' ELSE '3. Probably lost (120-180 days)' END AS priority FROM GENERATE_SERIES('2010-12-06'::DATE, '2011-12-05'::DATE, INTERVAL '7 days') w CROSS JOIN LATERAL mart.winback_list_for(w::DATE) l;
+CREATE TABLE mart.winback_list AS SELECT w::DATE AS list_date, l.*, CASE WHEN l.days_since < 60 THEN 'Call now' WHEN l.days_since < 120 THEN 'Urgent' ELSE 'Probably lost' END AS priority FROM GENERATE_SERIES('2010-12-06'::DATE, '2011-12-05'::DATE, INTERVAL '7 days') w CROSS JOIN LATERAL mart.winback_list_for(w::DATE) l;

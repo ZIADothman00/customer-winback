@@ -9,6 +9,43 @@
         "page": "1.3.50"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Winback.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.50",
+        "report": "2.0.50",
+        "page": "1.3.50"
+      },
+      "type": "RegisteredResources"
     }
-  }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Winback.json",
+          "path": "Winback.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ]
 }

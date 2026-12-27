@@ -1,14 +1,229 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "winbackpage0000001",
-  "displayName": "Call list",
+  "displayName": "Weekly call list",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
   "visualInteractions": [
     {
+      "source": "card0000000000000",
+      "target": "card0000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000000",
+      "target": "card0000000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000000",
+      "target": "card0000000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000000",
+      "target": "table00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000000",
+      "target": "chart00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000000",
+      "target": "trend00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000001",
+      "target": "card0000000000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000001",
+      "target": "card0000000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000001",
+      "target": "card0000000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000001",
+      "target": "table00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000001",
+      "target": "chart00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000001",
+      "target": "trend00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000002",
+      "target": "card0000000000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000002",
+      "target": "card0000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000002",
+      "target": "card0000000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000002",
+      "target": "table00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000002",
+      "target": "chart00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000002",
+      "target": "trend00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000003",
+      "target": "card0000000000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000003",
+      "target": "card0000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000003",
+      "target": "card0000000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000003",
+      "target": "table00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000003",
+      "target": "chart00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "card0000000000003",
+      "target": "trend00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "table00000000000001",
+      "target": "card0000000000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "table00000000000001",
+      "target": "card0000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "table00000000000001",
+      "target": "card0000000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "table00000000000001",
+      "target": "card0000000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "table00000000000001",
+      "target": "chart00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "table00000000000001",
+      "target": "trend00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "chart00000000000001",
+      "target": "card0000000000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "chart00000000000001",
+      "target": "card0000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "chart00000000000001",
+      "target": "card0000000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "chart00000000000001",
+      "target": "card0000000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "chart00000000000001",
+      "target": "table00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "chart00000000000001",
+      "target": "trend00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend00000000000001",
+      "target": "card0000000000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend00000000000001",
+      "target": "card0000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend00000000000001",
+      "target": "card0000000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend00000000000001",
+      "target": "card0000000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend00000000000001",
+      "target": "table00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend00000000000001",
+      "target": "chart00000000000001",
+      "type": "NoFilter"
+    },
+    {
       "source": "slicer0000000000001",
       "target": "trend00000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer0000000000001",
+      "target": "chart00000000000001",
       "type": "NoFilter"
     }
   ]

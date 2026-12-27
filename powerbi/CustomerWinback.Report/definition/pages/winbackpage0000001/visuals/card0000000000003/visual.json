@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "card0000000000003",
   "position": {
-    "x": 956,
-    "y": 100,
-    "z": 5,
-    "height": 100,
-    "width": 300,
-    "tabOrder": 5
+    "x": 959,
+    "y": 86,
+    "z": 6,
+    "height": 112,
+    "width": 301,
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "card",
@@ -47,6 +47,37 @@
             }
           }
         }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#12233F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -63,7 +94,34 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Already away 60+ days'"
+                  "Value": "'Urgent: away 60 days or more'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'In the test, half or more did not'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }
