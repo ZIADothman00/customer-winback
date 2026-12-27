@@ -99,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Did not order again within 90 days (%): call before day 60'"
+                  "Value": "'% who did not order again within 90 days'"
                 }
               }
             }
