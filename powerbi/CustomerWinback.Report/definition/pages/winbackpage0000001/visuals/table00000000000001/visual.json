@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "table00000000000001",
+  "position": {
+    "x": 20,
+    "y": 215,
+    "z": 6,
+    "height": 440,
+    "width": 760,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "WinbackList.customer_id",
+              "nativeQueryRef": "customer_id",
+              "displayName": "Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "WinbackList.country",
+              "nativeQueryRef": "country",
+              "displayName": "Country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "last_order"
+                }
+              },
+              "queryRef": "WinbackList.last_order",
+              "nativeQueryRef": "last_order",
+              "displayName": "Last order"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "days_since"
+                }
+              },
+              "queryRef": "WinbackList.days_since",
+              "nativeQueryRef": "days_since",
+              "displayName": "Days away"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "usual_gap"
+                }
+              },
+              "queryRef": "WinbackList.usual_gap",
+              "nativeQueryRef": "usual_gap",
+              "displayName": "Usual gap (days)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "priority"
+                }
+              },
+              "queryRef": "WinbackList.priority",
+              "nativeQueryRef": "priority",
+              "displayName": "Priority"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "Revenue At Risk This Week"
+                }
+              },
+              "queryRef": "WinbackList.Revenue At Risk This Week",
+              "nativeQueryRef": "Revenue At Risk This Week",
+              "displayName": "Revenue at risk"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "WinbackList"
+                  }
+                },
+                "Property": "Revenue At Risk This Week"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Call list, highest revenue first'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

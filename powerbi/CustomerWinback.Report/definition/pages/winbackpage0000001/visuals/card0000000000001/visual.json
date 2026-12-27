@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "card0000000000001",
+  "position": {
+    "x": 332,
+    "y": 100,
+    "z": 3,
+    "height": 100,
+    "width": 300,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "Customers To Call"
+                }
+              },
+              "queryRef": "WinbackList.Customers To Call",
+              "nativeQueryRef": "Customers To Call"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Customers to call'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

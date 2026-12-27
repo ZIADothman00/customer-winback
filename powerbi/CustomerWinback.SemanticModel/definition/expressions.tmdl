@@ -1,0 +1,6 @@
+expression ServerName = "localhost:5435" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: ae4141eb-2070-50a5-bfdd-334bdfac79a7
+
+expression DatabaseName = "winback" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 2fed148c-0577-54e8-9250-4b192e30594a
+

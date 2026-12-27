@@ -1,0 +1,14 @@
+# On every push, GitHub starts the same containers on its own machine and runs the tests.
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up -d --build --wait postgres pipeline
+      - run: docker compose exec -T pipeline python -m pytest tests -v -p no:cacheprovider

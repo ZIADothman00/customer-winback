@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "trend00000000000001",
+  "position": {
+    "x": 800,
+    "y": 215,
+    "z": 7,
+    "height": 210,
+    "width": 460,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "list_date"
+                }
+              },
+              "queryRef": "WinbackList.list_date",
+              "nativeQueryRef": "list_date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WinbackList"
+                    }
+                  },
+                  "Property": "Revenue At Risk"
+                }
+              },
+              "queryRef": "WinbackList.Revenue At Risk",
+              "nativeQueryRef": "Revenue At Risk"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue at risk, every week'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

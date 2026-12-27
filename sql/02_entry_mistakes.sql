@@ -1,0 +1,2 @@
+-- A sale cancelled in full within one hour was a typing mistake, not a real purchase.
+UPDATE staging.checked_sales s SET reject_reason = 'cancelled within 1 hour' FROM staging.checked_sales c WHERE s.reject_reason IS NULL AND c.reject_reason = 'cancelled' AND c.customer_id = s.customer_id AND c.stock_code = s.stock_code AND c.unit_price = s.unit_price AND c.quantity = -s.quantity AND c.invoice_date BETWEEN s.invoice_date AND s.invoice_date + INTERVAL '1 hour';

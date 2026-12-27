@@ -1,0 +1,89 @@
+table WinbackList
+	lineageTag: 7c3e0b76-ffaa-5e71-8fb1-7b0afc11491c
+
+	measure 'Selected Week' = CALCULATE(MAX(WinbackList[list_date]), ALLSELECTED(WinbackList))
+		formatString: yyyy-mm-dd
+		lineageTag: 06067edc-1932-5f10-a914-72346ebe781f
+
+	measure 'Customers To Call' = VAR w = [Selected Week] RETURN CALCULATE(COUNTROWS(WinbackList), KEEPFILTERS(WinbackList[list_date] = w)) + 0
+		formatString: 0
+		lineageTag: cd78e9f1-5de9-5bc7-9dd5-95fd1721fd97
+
+	measure 'Revenue At Risk This Week' = VAR w = [Selected Week] RETURN CALCULATE(SUM(WinbackList[revenue_at_risk]), KEEPFILTERS(WinbackList[list_date] = w))
+		formatString: "£"#,0
+		lineageTag: 699b862c-32f6-5609-9978-85b7aba23dec
+
+	measure 'Away 60 Days Or More' = VAR w = [Selected Week] RETURN CALCULATE(COUNTROWS(WinbackList), KEEPFILTERS(WinbackList[list_date] = w), KEEPFILTERS(WinbackList[days_since] >= 60)) + 0
+		formatString: 0
+		lineageTag: 6a9944da-f4b6-56f2-89de-51d17215cd1d
+
+	measure 'Revenue At Risk' = SUM(WinbackList[revenue_at_risk])
+		formatString: "£"#,0
+		lineageTag: d2cff458-c03b-58c4-b3ca-5316094d98c9
+
+	column list_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: dd290f84-d6ac-58cc-97d9-d8500937fcf9
+		summarizeBy: none
+		sourceColumn: list_date
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ff01ab3-b48a-5bc9-8534-56984452c097
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column country
+		dataType: string
+		lineageTag: 4c4ed6be-7eb3-5776-9797-311203d7bb4c
+		summarizeBy: none
+		sourceColumn: country
+
+	column last_order
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7257a893-9d76-5fdf-90a8-7872c13e1016
+		summarizeBy: none
+		sourceColumn: last_order
+
+	column days_since
+		dataType: int64
+		formatString: 0
+		lineageTag: a4ea20da-fd70-58e0-988b-b7e2f54f6cb5
+		summarizeBy: none
+		sourceColumn: days_since
+
+	column usual_gap
+		dataType: int64
+		formatString: 0
+		lineageTag: caa9205d-93eb-5ae9-866d-89474251486f
+		summarizeBy: none
+		sourceColumn: usual_gap
+
+	column revenue_at_risk
+		dataType: double
+		formatString: #,0
+		lineageTag: 3acb1a67-96bd-50d7-8be3-6179c3ee50e6
+		summarizeBy: none
+		sourceColumn: revenue_at_risk
+
+	column priority
+		dataType: string
+		lineageTag: e4866d60-c19a-5e6f-b4d7-d13f6b888dc9
+		summarizeBy: none
+		sourceColumn: priority
+
+	partition WinbackList = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database(ServerName, DatabaseName),
+				Data = Source{[Schema = "mart", Item = "winback_list"]}[Data],
+				Selected = Table.SelectColumns(Data, {"list_date", "customer_id", "country", "last_order", "days_since", "usual_gap", "revenue_at_risk", "priority"}),
+				Typed = Table.TransformColumnTypes(Selected, {{"list_date", type date}, {"customer_id", Int64.Type}, {"country", type text}, {"last_order", type date}, {"days_since", Int64.Type}, {"usual_gap", Int64.Type}, {"revenue_at_risk", type number}, {"priority", type text}})
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

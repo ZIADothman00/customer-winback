@@ -1,0 +1,2 @@
+-- For the dashboard: how many flagged customers did not order again within 90 days, by length of absence.
+CREATE VIEW mart.backtest_by_absence AS SELECT CASE WHEN days_since < 60 THEN '30-59 days' WHEN days_since < 120 THEN '60-119 days' ELSE '120-180 days' END AS absent_for, MIN(days_since) AS sort_order, COUNT(*) AS cases, ROUND(100.0 * AVG((NOT came_back)::INT)) AS lost_percent FROM mart.backtest WHERE on_list GROUP BY 1;
